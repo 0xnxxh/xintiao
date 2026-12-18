@@ -1,0 +1,27 @@
+<view class="page">
+  <view wx:if="{{ready && blurred}}" class="notice">金额已隐藏。请先在「今日」页恢复显示金额，再管理调薪记录。</view>
+  <block wx:elif="{{ready}}">
+    <view class="card">
+      <view class="card-title">调薪记录</view>
+      <view class="secondary small">初始月薪之后，按生效月份使用最近一次调薪。留空的缴费申报基数随月薪变化。</view>
+      <view wx:if="{{!records.length}}" class="secondary record">暂无调薪记录。</view>
+      <view wx:for="{{records}}" wx:key="index" class="record">
+        <view>{{item.text}}</view>
+        <view class="record-actions"><text data-index="{{item.index}}" bindtap="onBegin">编辑</text><text class="danger" data-index="{{item.index}}" bindtap="onRemove">删除</text></view>
+      </view>
+      <view wx:if="{{!editing}}" class="plain record-button" bindtap="onBegin">添加调薪</view>
+    </view>
+    <view wx:if="{{editing}}" class="card">
+      <view class="card-title">{{originalIndex >= 0 ? '编辑调薪' : '添加调薪'}}</view>
+      <view class="field"><text class="field-label">生效年份</text><input class="field-input number" type="number" maxlength="4" value="{{yearText}}" data-field="yearText" bindinput="onInput" /></view>
+      <picker mode="selector" range="{{months}}" value="{{monthIndex}}" bindchange="onMonth"><view class="field"><text class="field-label">生效月份</text><text class="field-value">{{months[monthIndex]}}</text></view></picker>
+      <view class="field"><text class="field-label">调整后税前月薪</text><input class="field-input number" type="digit" value="{{salaryText}}" placeholder="填写金额" data-field="salaryText" bindinput="onInput" /><text class="secondary">元</text></view>
+      <view wx:if="{{problem}}" class="warning small record-error">{{problem}}</view>
+      <view class="primary {{busy ? 'disabled' : ''}}" bindtap="onSave">{{busy ? '正在计算…' : '保存调薪'}}</view>
+      <view class="plain record-button" bindtap="onCancel">取消</view>
+    </view>
+    <view wx:if="{{notice}}" class="notice">{{notice}}</view>
+    <view wx:if="{{problem && !editing}}" class="problem">{{problem}}</view>
+  </block>
+  <view wx:elif="{{problem}}" class="problem">{{problem}}</view>
+</view>

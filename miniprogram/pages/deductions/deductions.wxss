@@ -1,0 +1,5 @@
+.entry { flex: 1; padding: 20rpx 0; }
+.remove { flex: none; padding: 20rpx 0 20rpx 24rpx; }
+.share { flex: none; width: 400rpx; }
+.cancel { margin-top: 20rpx; }
+.footnote { text-align: center; padding: 32rpx 16rpx 0; }

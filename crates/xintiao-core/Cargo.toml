@@ -1,0 +1,14 @@
+[package]
+name = "xintiao-core"
+version = "0.1.0"
+edition = "2024"
+description = "薪跳计算引擎与政策数据：不依赖任何界面或平台代码"
+
+[dependencies]
+rust_decimal = { version = "1.43", default-features = false, features = ["std", "serde"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["arbitrary_precision"] }
+thiserror = "2"
+jiff = "1"
+uuid = { version = "1", features = ["v4", "serde"] }
+encoding_rs = "0.8"

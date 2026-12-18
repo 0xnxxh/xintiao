@@ -1,0 +1,85 @@
+{
+  "draftFormatVersion": 1,
+  "id": "guangzhou",
+  "name": "广州",
+  "status": "incomplete",
+  "sources": {
+    "pension-2025": {
+      "authority": "广东省人力资源和社会保障厅、广东省财政厅、国家税务总局广东省税务局",
+      "title": "关于公布2025年职工基本养老保险缴费基数上下限和基本养老金计发基数等有关问题的通知",
+      "docNumber": "粤人社发〔2025〕32号",
+      "url": "https://guangdong.chinatax.gov.cn/gdsw/ssfggds/2025-10/27/content_ba2a20bf040648e089f9edf9f557fa2b.shtml",
+      "publishedOn": "2025-10-27",
+      "checkedOn": "2026-11-17"
+    },
+    "pension-2026": {
+      "authority": "广东省人力资源和社会保障厅、广东省财政厅、国家税务总局广东省税务局",
+      "title": "关于公布2026年职工基本养老保险缴费基数上下限有关问题的通知",
+      "docNumber": "粤人社发〔2026〕24号",
+      "url": "https://guangdong.chinatax.gov.cn/gdsw/ssfggds/2026-10/08/content_b40dcb7bf605411fbb12e0f81281dc6b.shtml",
+      "publishedOn": "2026-10-08",
+      "checkedOn": "2026-11-17"
+    },
+    "medical": {
+      "authority": "广州市医疗保障局、广州市财政局、广州市人力资源和社会保障局",
+      "title": "关于广州市职工医疗保险和生育保险筹资标准的通知",
+      "docNumber": "穗医保规字〔2022〕1号",
+      "url": "https://www.gz.gov.cn/gfxwj/sbmgfxwj/gzsylbzj/content/post_8689834.html",
+      "publishedOn": "2022-12-01",
+      "checkedOn": "2026-11-17"
+    },
+    "medical-reduction": {
+      "authority": "广州市医疗保障局",
+      "title": "关于阶段性降低职工基本医疗保险缴费率的通知政策解读",
+      "docNumber": "穗医保发〔2024〕5号",
+      "url": "https://www.gz.gov.cn/gzybj/gkmlpt/content/9/9513/post_9513535.html",
+      "publishedOn": "2024-02-29",
+      "checkedOn": "2026-11-17",
+      "evidenceType": "governmentExplanation"
+    },
+    "housing-2025": {
+      "authority": "广州住房公积金管理中心",
+      "title": "关于2025年度住房公积金缴存调整有关问题的通知",
+      "url": "https://gjj.gz.gov.cn/gg/tzgg/content/post_10338393.html",
+      "publishedOn": "2025-07-02",
+      "checkedOn": "2026-11-17"
+    },
+    "housing-2026": {
+      "authority": "广州住房公积金管理中心",
+      "title": "关于2026年度住房公积金缴存调整有关问题的通知",
+      "url": "https://gjj.gz.gov.cn/gg/tzgg/content/post_10879601.html",
+      "publishedOn": "2026-07-01",
+      "checkedOn": "2026-11-17"
+    },
+    "housing-minimum": {
+      "authority": "广州住房公积金管理中心",
+      "title": "关于调整住房公积金最低缴存基数的通知",
+      "docNumber": "穗公积金中心〔2026〕57号",
+      "url": "https://gjj.gz.gov.cn/gkmlpt/content/10/10983/post_10983424.html",
+      "publishedOn": "2026-08-28",
+      "checkedOn": "2026-11-17"
+    },
+    "injury": {
+      "authority": "广东省人力资源和社会保障厅、广东省财政厅、国家税务总局广东省税务局",
+      "title": "关于实施省级统筹工伤保险行业基准费率标准有关事项的通知",
+      "docNumber": "粤人社规〔2021〕4号",
+      "url": "https://guangdong.chinatax.gov.cn/gdsw/ssfggds/2021-04/22/content_7bf2e4a6abeb4627b8ab72c8c58e544d.shtml",
+      "publishedOn": "2021-04-22",
+      "checkedOn": "2026-11-17"
+    }
+  },
+  "facts": [
+    {"item": "pensionBase", "effectiveFrom": "2026-01-01", "effectiveTo": "2026-06-30", "values": {"baseMin": "5510", "baseMax": "27549"}, "sources": ["pension-2025", "pension-2026"]},
+    {"item": "pensionBase", "effectiveFrom": "2026-07-01", "values": {"baseMin": "5521", "baseMax": "27603"}, "sources": ["pension-2026"], "note": "调整产生的补差可在本社保年度内缴纳。"},
+    {"item": "medical", "effectiveFrom": "2026-01-01", "effectiveTo": "2026-12-31", "values": {"employeeRate": "0.02", "employerRate": "0.06", "maternityEmployerRate": "0.0085", "maternityEmployeeRate": "0"}, "sources": ["medical", "medical-reduction"], "note": "生育基数与职工医保相同；大额医疗费用补助无需另缴。医保阶段性降费的政策解读列明执行至 2025-12-31。"},
+    {"item": "housingFund", "effectiveFrom": "2025-07-01", "effectiveTo": "2026-06-30", "values": {"baseMin": "2500", "baseMax": "39828", "rateMin": "0.05", "rateMax": "0.12"}, "sources": ["housing-2025"], "note": "缴存比例取整数百分比。"},
+    {"item": "housingFund", "effectiveFrom": "2026-07-01", "effectiveTo": "2026-08-31", "values": {"baseMin": "2500", "baseMax": "41697", "rateMin": "0.05", "rateMax": "0.12"}, "sources": ["housing-2026"], "note": "缴存比例取整数百分比。"},
+    {"item": "housingFund", "effectiveFrom": "2026-09-01", "effectiveTo": "2027-06-30", "values": {"baseMin": "2680", "baseMax": "41697", "rateMin": "0.05", "rateMax": "0.12"}, "sources": ["housing-2026", "housing-minimum"], "note": "缴存比例取整数百分比。"},
+    {"item": "injuryBenchmark", "effectiveFrom": "2021-05-01", "effectiveTo": "2026-04-30", "values": {"industry1Rate": "0.002", "industry2Rate": "0.004", "industry3Rate": "0.006", "industry4Rate": "0.008", "industry5Rate": "0.009", "industry6Rate": "0.01", "industry7Rate": "0.012", "industry8Rate": "0.014"}, "sources": ["injury"], "note": "文件有效期 5 年；实际费率按行业和浮动档次确定，阶段性降费另行核实。"}
+  ],
+  "missing": [
+    "养老费率、医保基数金额的正式依据。",
+    "失业及工伤基数、费率和上下限口径；2026 年失业降费延续文件。",
+    "2026 年 5 月起工伤基准费率的接替或延期文件及阶段性降费情况。"
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/detail/detail",
+    "pages/calendar/calendar",
+    "pages/bonus/bonus",
+    "pages/settings/settings",
+    "pages/onboarding/onboarding",
+    "pages/insurance/insurance",
+    "pages/deductions/deductions",
+    "pages/salary/salary"
+  ],
+  "window": {
+    "navigationBarTitleText": "薪跳",
+    "navigationBarBackgroundColor": "@navBg",
+    "navigationBarTextStyle": "@navText",
+    "backgroundColor": "@pageBg"
+  },
+  "darkmode": true,
+  "themeLocation": "theme.json",
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents",
+  "sitemapLocation": "sitemap.json",
+  "tabBar": {
+    "color": "@tabColor",
+    "selectedColor": "@tabSelected",
+    "backgroundColor": "@tabBg",
+    "borderStyle": "@tabBorder",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "今日",
+        "iconPath": "@todayIcon",
+        "selectedIconPath": "@todaySelectedIcon"
+      },
+      {
+        "pagePath": "pages/detail/detail",
+        "text": "明细",
+        "iconPath": "@detailIcon",
+        "selectedIconPath": "@detailSelectedIcon"
+      },
+      {
+        "pagePath": "pages/calendar/calendar",
+        "text": "日历",
+        "iconPath": "@calendarIcon",
+        "selectedIconPath": "@calendarSelectedIcon"
+      },
+      {
+        "pagePath": "pages/bonus/bonus",
+        "text": "奖金",
+        "iconPath": "@bonusIcon",
+        "selectedIconPath": "@bonusSelectedIcon"
+      },
+      {
+        "pagePath": "pages/settings/settings",
+        "text": "设置",
+        "iconPath": "@settingsIcon",
+        "selectedIconPath": "@settingsSelectedIcon"
+      }
+    ]
+  }
+}

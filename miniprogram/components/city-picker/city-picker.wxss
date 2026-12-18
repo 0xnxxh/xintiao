@@ -1,0 +1,12 @@
+.field { display: flex; align-items: center; justify-content: space-between; gap: 24rpx; min-height: 96rpx; }
+.field-label { flex: none; }
+.field-input { flex: 1; text-align: right; min-height: 88rpx; }
+.hint { color: var(--text-secondary); }
+.chosen { color: var(--text); }
+.results { border-top: 1rpx solid var(--border); max-height: 560rpx; overflow-y: auto; }
+.result { display: flex; align-items: center; justify-content: space-between; gap: 24rpx; min-height: 88rpx; border-bottom: 1rpx solid var(--border); }
+.pressed { opacity: 0.6; }
+.secondary { color: var(--text-secondary); }
+.small { font-size: 24rpx; }
+.warning { color: var(--warning); }
+.more { padding: 16rpx 0; }

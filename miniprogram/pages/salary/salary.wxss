@@ -1,0 +1,4 @@
+.record { padding: 20rpx 0; border-bottom: 1rpx solid var(--border); }
+.record-actions { display: flex; justify-content: flex-end; gap: 36rpx; margin-top: 12rpx; }
+.record-button { margin-top: 20rpx; }
+.record-error { margin: 16rpx 0; }

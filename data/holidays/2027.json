@@ -1,0 +1,59 @@
+{
+  "formatVersion": 1,
+  "year": 2027,
+  "sources": {
+    "notice": {
+      "authority": "国务院办公厅",
+      "title": "国务院办公厅关于2027年部分节假日安排的通知",
+      "docNumber": "国办发明电〔2026〕10号",
+      "url": "https://www.gov.cn/zhengce/zhengceku/202611/content_7085102.htm",
+      "publishedOn": "2026-11-05",
+      "checkedOn": "2026-11-17"
+    },
+    "measures": {
+      "authority": "国务院",
+      "title": "国务院关于修改《全国年节及纪念日放假办法》的决定",
+      "docNumber": "国务院令第795号",
+      "url": "https://www.gov.cn/zhengce/content/202411/content_6986380.htm",
+      "publishedOn": "2024-11-12",
+      "checkedOn": "2026-11-17"
+    }
+  },
+  "noticeSource": "notice",
+  "days": [
+    {"date": "2027-01-01", "name": "元旦", "kind": "statutory"},
+    {"date": "2027-01-02", "name": "元旦", "kind": "adjustedRest"},
+    {"date": "2027-01-03", "name": "元旦", "kind": "adjustedRest"},
+    {"date": "2027-01-31", "name": "春节", "kind": "makeupWorkday"},
+    {"date": "2027-02-05", "name": "春节", "kind": "statutory"},
+    {"date": "2027-02-06", "name": "春节", "kind": "statutory"},
+    {"date": "2027-02-07", "name": "春节", "kind": "statutory"},
+    {"date": "2027-02-08", "name": "春节", "kind": "statutory"},
+    {"date": "2027-02-09", "name": "春节", "kind": "adjustedRest"},
+    {"date": "2027-02-10", "name": "春节", "kind": "adjustedRest"},
+    {"date": "2027-02-11", "name": "春节", "kind": "adjustedRest"},
+    {"date": "2027-02-12", "name": "春节", "kind": "adjustedRest"},
+    {"date": "2027-02-13", "name": "春节", "kind": "adjustedRest"},
+    {"date": "2027-02-14", "name": "春节", "kind": "makeupWorkday"},
+    {"date": "2027-04-03", "name": "清明节", "kind": "adjustedRest"},
+    {"date": "2027-04-04", "name": "清明节", "kind": "adjustedRest"},
+    {"date": "2027-04-05", "name": "清明节", "kind": "statutory"},
+    {"date": "2027-05-01", "name": "劳动节", "kind": "statutory"},
+    {"date": "2027-05-02", "name": "劳动节", "kind": "statutory"},
+    {"date": "2027-05-03", "name": "劳动节", "kind": "adjustedRest"},
+    {"date": "2027-05-04", "name": "劳动节", "kind": "adjustedRest"},
+    {"date": "2027-05-05", "name": "劳动节", "kind": "adjustedRest"},
+    {"date": "2027-05-08", "name": "劳动节", "kind": "makeupWorkday"},
+    {"date": "2027-06-09", "name": "端午节", "kind": "statutory"},
+    {"date": "2027-09-15", "name": "中秋节", "kind": "statutory"},
+    {"date": "2027-09-26", "name": "国庆节", "kind": "makeupWorkday"},
+    {"date": "2027-10-01", "name": "国庆节", "kind": "statutory"},
+    {"date": "2027-10-02", "name": "国庆节", "kind": "statutory"},
+    {"date": "2027-10-03", "name": "国庆节", "kind": "statutory"},
+    {"date": "2027-10-04", "name": "国庆节", "kind": "adjustedRest"},
+    {"date": "2027-10-05", "name": "国庆节", "kind": "adjustedRest"},
+    {"date": "2027-10-06", "name": "国庆节", "kind": "adjustedRest"},
+    {"date": "2027-10-07", "name": "国庆节", "kind": "adjustedRest"},
+    {"date": "2027-10-09", "name": "国庆节", "kind": "makeupWorkday"}
+  ]
+}

@@ -1,0 +1,59 @@
+.live { min-height: 580rpx; padding-top: 40rpx; padding-bottom: 40rpx; display: flex; flex-direction: column; justify-content: space-between; }
+.review-link { color: var(--text); font-weight: 600; margin-top: 12rpx; }
+.toggle { padding: 12rpx 0 12rpx 24rpx; }
+.amount { display: flex; align-items: baseline; width: 92.5%; font-size: 152rpx; font-weight: 600; color: var(--income); line-height: 1.2; margin: 24rpx 0 16rpx; overflow-wrap: anywhere; word-break: break-all; transform-origin: left center; }
+.amount-medium { font-size: 120rpx; }
+.amount-medium-long { font-size: 108rpx; }
+.amount-long { font-size: 88rpx; }
+.amount-very-long { font-size: 72rpx; }
+.amount-extra-long { font-size: 60rpx; }
+.font-serif { font-family: serif; }
+.font-monospace { font-family: monospace; font-size: 140rpx; }
+.font-monospace.amount-medium { font-size: 108rpx; }
+.font-monospace.amount-medium-long { font-size: 96rpx; }
+.font-monospace.amount-long { font-size: 82rpx; }
+.font-monospace.amount-very-long { font-size: 68rpx; }
+.font-monospace.amount-extra-long { font-size: 56rpx; }
+.font-tall { padding: 24rpx 0; }
+.font-tall .amount-value, .font-tall .digit-row { transform: scaleY(1.2); }
+.amount.beating { animation: heartbeat 1200ms ease-in-out infinite; }
+.currency { flex: none; font-size: 48rpx; margin-right: 8rpx; }
+.amount-value { min-width: 0; }
+.digit-row { display: inline-flex; flex: 0 1 auto; min-width: 0; max-width: 100%; flex-wrap: wrap; align-items: baseline; }
+.digit { position: relative; display: inline-block; width: 0.62em; text-align: center; perspective: 8em; }
+.digit-base { display: block; }
+.digit-symbol { display: inline-block; }
+.digit-half { position: absolute; left: 0; width: 100%; height: 50%; overflow: hidden; backface-visibility: hidden; background: var(--card-bg); }
+.digit-half text { position: absolute; left: 0; width: 100%; }
+.upper { top: 0; transform-origin: bottom; }
+.upper text { top: 0; }
+.lower { bottom: 0; transform-origin: top; }
+.lower text { bottom: 0; }
+.next-upper.phase-a { animation: reveal-a 0s linear 320ms both; }
+.next-upper.phase-b { animation: reveal-b 0s linear 320ms both; }
+.previous-lower.phase-a { animation: conceal-a 0s linear 320ms both; }
+.previous-lower.phase-b { animation: conceal-b 0s linear 320ms both; }
+.flap-fold.phase-a { animation: fold-a 320ms ease-in both; }
+.flap-fold.phase-b { animation: fold-b 320ms ease-in both; }
+.flap-unfold.phase-a { animation: unfold-a 320ms ease-out 320ms both; }
+.flap-unfold.phase-b { animation: unfold-b 320ms ease-out 320ms both; }
+@keyframes heartbeat { 0%, 40%, 60%, 100% { transform: scale(1); } 46% { transform: scale(1.08); } 50% { transform: scale(1); } 54% { transform: scale(1.04); } }
+@keyframes reveal-a { from { opacity: 0; } to { opacity: 1; } }
+@keyframes reveal-b { from { opacity: 0; } to { opacity: 1; } }
+@keyframes conceal-a { from { opacity: 1; } to { opacity: 0; } }
+@keyframes conceal-b { from { opacity: 1; } to { opacity: 0; } }
+@keyframes fold-a { to { transform: rotateX(-90deg); } }
+@keyframes fold-b { to { transform: rotateX(-90deg); } }
+@keyframes unfold-a { from { transform: rotateX(90deg); } to { transform: rotateX(0); } }
+@keyframes unfold-b { from { transform: rotateX(90deg); } to { transform: rotateX(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .amount.beating { animation: none; }
+  .digit-half { display: none; }
+}
+.state { font-size: 32rpx; font-weight: 600; }
+.track { height: 12rpx; border-radius: 6rpx; background: var(--accent-bg); margin: 28rpx 0 12rpx; overflow: hidden; }
+.bar { height: 100%; border-radius: 6rpx; background: var(--brand); }
+.totals { margin-top: 24rpx; }
+.totals-toggle { min-height: 72rpx; font-weight: 600; }
+.totals-content { border-top: 1rpx solid var(--border); padding-top: 24rpx; margin-top: 12rpx; }
+.footnote { text-align: center; padding: 8rpx 16rpx; }

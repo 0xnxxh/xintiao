@@ -1,0 +1,94 @@
+<view class="page">
+  <view wx:if="{{ready}}" class="card">
+    <view class="card-title">首页显示</view>
+    <view class="display-label">金额变化</view>
+    <view class="segmented">
+      <view wx:for="{{motions}}" wx:key="key" class="segment {{item.key === amountMotion ? 'selected' : ''}}" data-key="{{item.key}}" bindtap="onDisplayMotion">{{item.label}}</view>
+    </view>
+    <picker mode="selector" range="{{fontLabels}}" value="{{fontIndex}}" data-field="amountFont" bindchange="onAmountFont">
+      <view class="field"><text>主数字字体</text><text class="field-value">{{fontLabels[fontIndex]}}</text></view>
+    </picker>
+    <picker mode="selector" range="{{basisLabels}}" value="{{basisIndex}}" bindchange="onDisplayBasis">
+      <view class="field"><text>当前金额口径</text><text class="field-value">{{basisLabels[basisIndex]}}</text></view>
+    </picker>
+    <view class="field"><text>首页显示口径切换</text><switch color="#828487" checked="{{showBasisTabs}}" bindchange="onShowBasisTabs" /></view>
+    <view wx:if="{{showBasisTabs}}" class="basis-options">
+      <view class="secondary small">显示的口径（当前口径始终显示）</view>
+      <view wx:for="{{basisChoices}}" wx:key="key" class="field">
+        <text>{{item.label}}</text><switch color="#828487" checked="{{item.checked}}" disabled="{{item.disabled}}" data-key="{{item.key}}" bindchange="onBasisTab" />
+      </view>
+    </view>
+    <picker mode="selector" range="{{totalsLabels}}" value="{{totalsIndex}}" data-field="totalsDisplay" bindchange="onTotalsDisplay">
+      <view class="field"><text>首页累计数据</text><text class="field-value">{{totalsLabels[totalsIndex]}}</text></view>
+    </picker>
+    <view wx:if="{{displayProblem}}" class="warning small">{{displayProblem}}</view>
+  </view>
+  <view wx:if="{{ready && blurred}}" class="notice">金额已隐藏。请先在「今日」页恢复显示金额，再查看或修改设置。</view>
+  <block wx:elif="{{ready}}">
+    <view wx:if="{{reviewDue}}" class="notice">
+      <view>{{formYear}} 年设置待核对。请检查月薪、缴费基数和专项附加扣除，修改后先保存。</view>
+      <view class="review-action {{dirty || saving || reviewing ? 'disabled' : ''}}" bindtap="onConfirmReview">{{reviewing ? '正在确认…' : '我已核对本年设置'}}</view>
+    </view>
+    <view wx:if="{{reviewNotice}}" class="notice">{{reviewNotice}}</view>
+    <view class="card">
+      <view class="card-title">薪资</view>
+      <city-picker selected="{{cityLabel}}" bind:change="onCity" />
+      <view class="field">
+        <text class="field-label">初始税前月薪</text>
+        <input class="field-input number" type="digit" value="{{salaryText}}" bindinput="onSalary" />
+        <text class="secondary">元</text>
+      </view>
+      <view wx:if="{{salaryChangeCount}}" class="secondary small">初始月薪用于第一条调薪之前；之后按调薪记录计算。</view>
+      <picker mode="selector" range="{{months}}" value="{{startMonthIndex}}" data-field="startMonthIndex" bindchange="onPick">
+        <view class="field"><text class="field-label">本年入职月份</text><text class="field-value">{{months[startMonthIndex]}}</text></view>
+      </picker>
+      <view wx:if="{{!startMonthChanged}}" class="secondary small start-action" bindtap="onMarkStartMonth">将所选月份设为本年入职</view>
+      <view wx:if="{{startMonthChanged}}" class="secondary small">保存后按本年该月份入职计算；已有记录如有冲突，将不会保存。</view>
+      <picker mode="selector" range="{{days}}" value="{{paydayIndex}}" data-field="paydayIndex" bindchange="onPick">
+        <view class="field"><text class="field-label">每月发薪日</text><text class="field-value">{{days[paydayIndex]}}</text></view>
+      </picker>
+    </view>
+
+    <view class="card">
+      <view class="card-title">工作安排</view>
+      <picker mode="time" value="{{start}}" data-field="start" bindchange="onPick">
+        <view class="field"><text class="field-label">上班</text><text class="field-value number">{{start}}</text></view>
+      </picker>
+      <picker mode="time" value="{{end}}" data-field="end" bindchange="onPick">
+        <view class="field"><text class="field-label">下班</text><text class="field-value number">{{end}}</text></view>
+      </picker>
+      <view class="field"><text class="field-label">不计薪的休息时段</text><switch checked="{{hasBreak}}" data-field="hasBreak" bindchange="onSwitch" /></view>
+      <block wx:if="{{hasBreak}}">
+        <picker mode="time" value="{{breakStart}}" data-field="breakStart" bindchange="onPick">
+          <view class="field"><text class="field-label">休息开始</text><text class="field-value number">{{breakStart}}</text></view>
+        </picker>
+        <picker mode="time" value="{{breakEnd}}" data-field="breakEnd" bindchange="onPick">
+          <view class="field"><text class="field-label">休息结束</text><text class="field-value number">{{breakEnd}}</text></view>
+        </picker>
+      </block>
+      <view class="field pattern">
+        <text class="field-label">工作制</text>
+        <view class="segmented narrow">
+          <view wx:for="{{patterns}}" wx:key="key" class="segment {{!otherPattern && item.key === pattern ? 'selected' : ''}}" data-key="{{item.key}}" bindtap="onPattern">{{item.label}}</view>
+        </view>
+      </view>
+      <view wx:if="{{otherPattern}}" class="secondary small">当前档案使用其他工作制，保存时保持不变；选择双休或单休会替换它。</view>
+      <view class="field"><text class="field-label">按法定节假日和调休</text><switch checked="{{followsHolidays}}" data-field="followsHolidays" bindchange="onSwitch" /></view>
+    </view>
+
+    <view wx:if="{{problem}}" class="problem">{{problem}}</view>
+    <view class="primary {{saving ? 'disabled' : ''}}" hover-class="pressed" bindtap="onSave">{{saving ? '正在计算…' : saved ? '已保存' : '保存'}}</view>
+
+    <view class="card links">
+      <view class="field" hover-class="pressed" data-url="/pages/salary/salary" bindtap="onOpen"><text>调薪记录</text><text class="secondary">{{salaryChangeCount ? salaryChangeCount + ' 条' : '未填写'}} ›</text></view>
+      <view class="field" hover-class="pressed" data-url="/pages/insurance/insurance" bindtap="onOpen"><text>五险一金</text><text class="secondary">基数与公积金比例 ›</text></view>
+      <view class="field" hover-class="pressed" data-url="/pages/deductions/deductions" bindtap="onOpen"><text>专项附加扣除</text><text class="secondary">{{deductionCount ? deductionCount + ' 项' : '未填写'}} ›</text></view>
+    </view>
+
+    <view class="card">
+      <view class="field danger" hover-class="pressed" bindtap="onClear">清除本机数据</view>
+    </view>
+    <view class="secondary small footnote">薪资数据只保存在这台手机的小程序存储里，不会上传；删除小程序或更换手机后无法找回。</view>
+  </block>
+  <view wx:elif="{{problem}}" class="problem">{{problem}}</view>
+</view>

@@ -1,0 +1,60 @@
+<view class="page">
+  <view wx:if="{{problem}}" class="problem">{{problem}}</view>
+
+  <block wx:if="{{ready && !problem}}">
+    <view wx:if="{{reviewDue}}" class="notice">
+      <view>本年设置待核对。请检查月薪、缴费基数和专项附加扣除。</view>
+      <view wx:if="{{!blurred}}" class="review-link" bindtap="onOpenReview">前往设置核对 ›</view>
+      <view wx:else>恢复显示金额后可前往设置核对。</view>
+    </view>
+    <view class="card live">
+      <view class="row">
+        <text class="secondary">今日已赚 · {{cityName}}</text>
+        <text class="toggle secondary small" hover-class="pressed" bindtap="onToggleBlur">{{blurred ? '显示金额' : '隐藏金额'}}</text>
+      </view>
+      <view class="amount number font-{{amountFont}} {{amount.length > 13 ? 'amount-extra-long' : amount.length > 11 ? 'amount-very-long' : amount.length > 9 ? 'amount-long' : amount.length > 8 ? 'amount-medium-long' : amount.length > 6 ? 'amount-medium' : ''}} {{heartbeatActive ? 'beating' : ''}}" style="animation-delay: {{heartbeatDelay}}ms" aria-label="今日已赚 {{blurred ? '已隐藏' : amount}}">
+        <text wx:if="{{amount !== '不可用' && !blurred}}" class="currency">¥</text>
+        <block wx:if="{{motion === 'splitFlap' && digits.length && !blurred}}">
+          <view class="digit-row" aria-hidden="true">
+            <block wx:for="{{digits}}" wx:key="key">
+              <view wx:if="{{item.numeric}}" class="digit">
+                <text class="digit-base">{{item.text}}</text>
+                <block wx:if="{{item.flipping}}">
+                  <view class="digit-half upper next-upper {{item.phase ? 'phase-a' : 'phase-b'}}"><text>{{item.text}}</text></view>
+                  <view class="digit-half lower previous-lower {{item.phase ? 'phase-a' : 'phase-b'}}"><text>{{item.previous}}</text></view>
+                  <view class="digit-half upper flap-fold {{item.phase ? 'phase-a' : 'phase-b'}}"><text>{{item.previous}}</text></view>
+                  <view class="digit-half lower flap-unfold {{item.phase ? 'phase-a' : 'phase-b'}}"><text>{{item.text}}</text></view>
+                </block>
+              </view>
+              <text wx:else class="digit-symbol">{{item.text}}</text>
+            </block>
+          </view>
+        </block>
+        <text wx:else class="amount-value">{{amount}}</text>
+      </view>
+      <view class="state">{{stateTitle}}</view>
+      <view class="secondary small number">{{stateSubtitle}}</view>
+      <view class="track"><view class="bar" style="width: {{progress}}%"></view></view>
+      <view class="secondary small">{{progressText}}</view>
+    </view>
+
+    <view wx:if="{{showBasisTabs}}" class="segmented">
+      <view wx:for="{{bases}}" wx:key="key" class="segment {{item.key === basis ? 'selected' : ''}}" data-key="{{item.key}}" bindtap="onBasis">{{item.label}}</view>
+    </view>
+
+    <view wx:if="{{totalsDisplay !== 'hidden'}}" class="card totals">
+      <view class="row totals-toggle" hover-class="pressed" bindtap="onToggleTotals" aria-role="button" aria-expanded="{{totalsExpanded}}">
+        <text>累计数据</text><text class="secondary small">{{totalsExpanded ? '收起' : '展开'}} {{totalsExpanded ? '⌃' : '⌄'}}</text>
+      </view>
+      <view wx:if="{{totalsExpanded}}" class="totals-content">
+        <view class="row"><text class="secondary">本月累计</text><text class="number">{{monthToDate}}</text></view>
+        <view class="row"><text class="secondary">本年累计</text><text class="number">{{yearToDate}}</text></view>
+        <view class="row"><text class="secondary">公积金本年入账</text><text class="number">{{housingFund}}</text></view>
+        <view class="row"><text class="secondary">距发薪日</text><text class="number">{{payday}}</text></view>
+      </view>
+    </view>
+
+    <view wx:for="{{notices}}" wx:key="*this" class="notice">{{item}}</view>
+    <view class="secondary small footnote">以上为估算，不表示已经发放；以实际工资条、个人所得税 App 和当地现行政策为准。</view>
+  </block>
+</view>

@@ -1,0 +1,72 @@
+<wxs module="flow">
+  module.exports.color = function (key) {
+    var colors = { netCash: 'net', employeeInsurance: 'employee', tax: 'tax', employerInsurance: 'employer', otherNetDeduction: 'other' };
+    return 'var(--chart-' + colors[key] + ')';
+  };
+</wxs>
+
+<template name="segments">
+  <view class="bar">
+    <view wx:for="{{segments}}" wx:key="key" class="bar-part" style="width: {{item.percent}}%; background: {{flow.color(item.key)}}"></view>
+  </view>
+  <view wx:for="{{segments}}" wx:key="key" class="row legend">
+    <view class="legend-name"><view class="dot" style="background: {{flow.color(item.key)}}"></view><text>{{item.name}}</text></view>
+    <text class="number secondary small">{{item.percent}}%</text>
+    <text class="number">{{item.amount}}</text>
+  </view>
+</template>
+
+<view class="page">
+  <view wx:if="{{problem}}" class="problem">{{problem}}</view>
+
+  <block wx:if="{{ready && !problem}}">
+    <view class="card">
+      <view class="card-title">{{title}}</view>
+      <view wx:for="{{summary}}" wx:key="label" class="row">
+        <text class="secondary">{{item.label}}</text><text class="number summary-value">{{item.value}}</text>
+      </view>
+    </view>
+
+    <view class="card table">
+      <view class="card-title">逐月工资（元，点月份查看去向和工资条）</view>
+      <block wx:for="{{rows}}" wx:key="month">
+        <view id="m{{item.month}}" class="tr {{opened === item.month ? 'opened' : ''}}" hover-class="{{item.available && !blurred ? 'pressed' : ''}}" data-month="{{item.month}}" bindtap="onMonth">
+          <view class="month">{{item.month}} 月 <text wx:if="{{item.available && !blurred}}" class="secondary small">{{opened === item.month ? '收起' : '查看详情 ›'}}</text></view>
+          <view wx:if="{{item.available}}" class="metrics">
+            <view class="metric"><text class="secondary small">税前</text><text class="number amount">{{item.gross}}</text></view>
+            <view class="metric"><text class="secondary small">五险一金</text><text class="number amount">{{item.insurance}}</text></view>
+            <view class="metric"><text class="secondary small">个税</text><text class="number amount {{item.jumped ? 'jumped' : ''}}">{{item.tax}}</text></view>
+            <view class="metric"><text class="secondary small">到手</text><text class="number amount strong">{{item.netCash}}</text></view>
+          </view>
+          <text wx:else class="secondary small">入职前</text>
+        </view>
+        <view wx:if="{{opened === item.month}}" class="detail">
+          <view wx:if="{{openedProblem}}" class="warning">{{openedProblem}}</view>
+          <block wx:else>
+            <view class="row"><text class="secondary">预扣率</text><text class="number">{{item.rate}}{{item.jumped ? ' ↑ 高于上月' : ''}}</text></view>
+            <view class="row"><text class="secondary">公积金入账</text><text class="number">{{item.housing}}</text></view>
+            <view wx:if="{{openedSegments.length}}" class="flow">
+              <view class="secondary small">工资去向（占公司估算成本）</view>
+              <template is="segments" data="{{segments: openedSegments}}" />
+            </view>
+            <text class="payslip number" user-select>{{openedText}}</text>
+            <view class="plain" hover-class="pressed" catchtap="onCopy">复制估算工资条</view>
+          </block>
+        </view>
+      </block>
+    </view>
+
+    <view class="card">
+      <view class="card-title">年度账单</view>
+      <view wx:for="{{bill}}" wx:key="label" class="row"><text class="secondary">{{item.label}}</text><text class="number">{{item.value}}</text></view>
+      <view wx:if="{{annualSegments.length}}" class="flow">
+        <view class="secondary small">全年工资去向（占公司估算成本）</view>
+        <template is="segments" data="{{segments: annualSegments}}" />
+      </view>
+      <view wx:if="{{blurred}}" class="secondary small flow">金额已隐藏，不显示工资去向和工资条。在「今日」页恢复显示。</view>
+    </view>
+
+    <view wx:for="{{notices}}" wx:key="*this" class="notice">{{item}}</view>
+    <view class="secondary small footnote">只估算本单位的工资薪金预扣，不含前单位收入和年度汇算；缴费不等于已核实的账户入账。</view>
+  </block>
+</view>

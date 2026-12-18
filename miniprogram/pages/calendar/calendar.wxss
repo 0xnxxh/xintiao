@@ -1,0 +1,20 @@
+.month-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12rpx; }
+.month-title { font-weight: 600; }
+.nav-button { min-width: 80rpx; text-align: center; font-size: 44rpx; }
+.calendar { display: flex; flex-wrap: wrap; }
+.weekday, .day { width: 14.2857%; text-align: center; }
+.weekday { font-size: 24rpx; padding: 8rpx 0; }
+.day { min-height: 84rpx; border-radius: 12rpx; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+.selected-day { background: var(--accent-bg); font-weight: 600; }
+.rest-day { color: var(--income); }
+.day-mark { min-height: 24rpx; font-size: 18rpx; line-height: 24rpx; }
+.calendar-help { margin: 20rpx 0; }
+.record { padding: 20rpx 0; border-top: 1rpx solid var(--border); overflow-wrap: anywhere; }
+.record-actions { display: flex; gap: 32rpx; margin-top: 12rpx; }
+.record-button { padding: 8rpx 0; }
+.form-action { margin-top: 20rpx; }
+.form-message { margin-top: 20rpx; margin-bottom: 0; }
+.sick-note { margin-top: 20rpx; }
+.sick-day { padding: 16rpx 0; border-bottom: 1rpx solid var(--border); }
+.action-grid { display: flex; flex-wrap: wrap; gap: 16rpx; }
+.action { flex: 1 1 45%; font-size: 26rpx; }

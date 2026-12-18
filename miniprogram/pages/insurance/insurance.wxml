@@ -1,0 +1,40 @@
+<view class="page">
+  <view wx:if="{{ready && blurred}}" class="notice">金额已隐藏。请先在「今日」页恢复显示金额，再查看五险一金。</view>
+  <block wx:elif="{{ready}}">
+    <view class="card">
+      <view class="card-title">申报基数（留空按月薪）</view>
+      <view class="field">
+        <text class="field-label">社保基数</text>
+        <input class="field-input number" type="digit" value="{{socialText}}" placeholder="按月薪" data-field="socialText" bindinput="onInput" />
+        <text class="secondary">元</text>
+      </view>
+      <view class="field">
+        <text class="field-label">公积金基数</text>
+        <input class="field-input number" type="digit" value="{{housingText}}" placeholder="按月薪" data-field="housingText" bindinput="onInput" />
+        <text class="secondary">元</text>
+      </view>
+      <view wx:if="{{hasHousingFund}}" class="field">
+        <text class="field-label">公积金个人比例</text>
+        <input class="field-input number" type="digit" value="{{rateText}}" placeholder="当地默认" data-field="rateText" bindinput="onInput" />
+        <text class="secondary">%</text>
+      </view>
+    </view>
+
+    <view wx:if="{{problem}}" class="problem">{{problem}}</view>
+    <view class="primary {{saving ? 'disabled' : ''}}" hover-class="pressed" bindtap="onSave">{{saving ? '正在计算…' : saved ? '已保存' : '保存'}}</view>
+
+    <view wx:if="{{lines.length}}" class="card lines">
+      <view class="card-title">{{month}} 月按当前设置估算</view>
+      <view wx:for="{{lines}}" wx:key="id" class="line">
+        <view class="row"><text>{{item.name}}</text><text class="number">个人 ¥ {{item.employee}}</text></view>
+        <view class="row detail secondary small">
+          <text class="number">基数 ¥ {{item.base}}{{item.clamped ? '（已按当地上下限调整）' : ''}}</text>
+          <text class="number">单位 ¥ {{item.employer}}</text>
+        </view>
+        <view class="secondary small">{{item.rates}}</view>
+      </view>
+    </view>
+    <view class="secondary small footnote">基数和比例是所选城市的参考值，可能与单位实际缴纳不同，请对照工资条核对后填写。</view>
+  </block>
+  <view wx:elif="{{problem}}" class="problem">{{problem}}</view>
+</view>

@@ -1,0 +1,69 @@
+/* 颜色与桌面端 src/app.css 相同：黑白为主，收入用克制的强调色。 */
+page {
+  --brand: #303236;
+  --income: #a04b2f;
+  --primary-text: #ffffff;
+  --page-bg: #f2f2f3;
+  --card-bg: #ffffff;
+  --accent-bg: #e6e6e7;
+  --border: #e2e2e3;
+  --text: #25272a;
+  --text-secondary: #62656a;
+  --warning: #b42328;
+  --chart-net: #6287d5;
+  --chart-employee: #c7845e;
+  --chart-tax: #9b79bb;
+  --chart-employer: #7592a6;
+  --chart-other: #b1a171;
+  background: var(--page-bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei UI", sans-serif;
+  font-size: 28rpx;
+  line-height: 1.5;
+}
+
+@media (prefers-color-scheme: dark) {
+  page {
+    --brand: #a3a4a6;
+    --income: #f0b495;
+    --primary-text: #18191a;
+    --page-bg: #1b1c1d;
+    --card-bg: #242526;
+    --accent-bg: #313233;
+    --border: #3d3e40;
+    --text: #f2f2f2;
+    --text-secondary: #c1c2c3;
+    --warning: #f87171;
+  }
+}
+
+view, text, input, button { box-sizing: border-box; }
+
+.page { padding: 24rpx 32rpx 64rpx; }
+.card { background: var(--card-bg); border-radius: 28rpx; padding: 32rpx; margin-bottom: 24rpx; }
+.card-title { font-size: 26rpx; color: var(--text-secondary); margin-bottom: 16rpx; }
+.secondary { color: var(--text-secondary); }
+.small { font-size: 24rpx; }
+.warning { color: var(--warning); }
+.number { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 24rpx; }
+.row > text { min-width: 0; overflow-wrap: anywhere; word-break: break-all; }
+.row > text:last-child { text-align: right; }
+.row + .row { margin-top: 20rpx; }
+.field { display: flex; align-items: center; justify-content: space-between; gap: 24rpx; min-height: 96rpx; border-top: 1rpx solid var(--border); }
+.card > .field:first-child, .card > picker:first-child > .field, .card-title + .field, .card-title + picker > .field { border-top: 0; }
+.field-label { flex: none; }
+.field-input { flex: 1; text-align: right; min-height: 88rpx; }
+.field-value { flex: 1; text-align: right; color: var(--text-secondary); }
+.notice { background: var(--accent-bg); border-radius: 20rpx; padding: 20rpx 24rpx; font-size: 24rpx; color: var(--text-secondary); margin-bottom: 24rpx; }
+.problem { background: var(--card-bg); border-radius: 20rpx; padding: 24rpx; color: var(--warning); margin-bottom: 24rpx; }
+
+.primary { background: var(--brand); color: var(--primary-text); border-radius: 20rpx; min-height: 96rpx; line-height: 96rpx; font-size: 30rpx; text-align: center; }
+.primary.disabled { opacity: 0.4; }
+.plain { color: var(--text); background: var(--accent-bg); border-radius: 20rpx; min-height: 88rpx; line-height: 88rpx; text-align: center; }
+.danger { color: var(--warning); }
+.pressed { opacity: 0.6; }
+
+.segmented { display: flex; background: var(--accent-bg); border-radius: 18rpx; padding: 6rpx; }
+.segment { flex: 1; text-align: center; min-height: 72rpx; line-height: 72rpx; border-radius: 14rpx; color: var(--text-secondary); font-size: 26rpx; }
+.segment.selected { background: var(--card-bg); color: var(--text); font-weight: 600; }

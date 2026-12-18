@@ -1,0 +1,112 @@
+{
+  "formatVersion": 1,
+  "sources": {
+    "equity-incentive": {
+      "authority": "财政部、国家税务总局",
+      "title": "关于延续实施上市公司股权激励有关个人所得税政策的公告",
+      "docNumber": "财政部 税务总局公告2023年第25号",
+      "url": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5211082/content.html",
+      "publishedOn": "2023-08-18",
+      "checkedOn": "2026-11-19"
+    },
+    "annual-bonus": {
+      "authority": "财政部、国家税务总局",
+      "title": "关于延续实施全年一次性奖金个人所得税政策的公告",
+      "docNumber": "财政部 税务总局公告2023年第30号",
+      "url": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5211524/content.html",
+      "publishedOn": "2023-08-18",
+      "checkedOn": "2026-11-18"
+    },
+    "withholding": {
+      "authority": "国家税务总局",
+      "title": "国家税务总局关于发布《个人所得税扣缴申报管理办法（试行）》的公告",
+      "docNumber": "国家税务总局公告2018年第61号",
+      "url": "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5194838/content.html",
+      "publishedOn": "2018-12-21",
+      "checkedOn": "2026-11-17"
+    },
+    "tax-table": {
+      "authority": "国家税务总局上海市税务局",
+      "title": "个人所得税税率表（综合所得适用）",
+      "url": "https://shanghai.chinatax.gov.cn/zcfw/zcfgk/grsds/202402/P020240202362406243753.pdf",
+      "publishedOn": "2024-02-01",
+      "checkedOn": "2026-11-17"
+    },
+    "housing-fund-exempt": {
+      "authority": "财政部、国家税务总局",
+      "title": "关于基本养老保险费基本医疗保险费失业保险费住房公积金有关个人所得税政策的通知",
+      "docNumber": "财税〔2006〕10号",
+      "url": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5203070/content.html",
+      "publishedOn": "2006-06-27",
+      "checkedOn": "2026-11-17"
+    },
+    "annuity-exempt": {
+      "authority": "财政部、人力资源社会保障部、国家税务总局",
+      "title": "关于企业年金 职业年金个人所得税有关问题的通知",
+      "docNumber": "财税〔2013〕103号",
+      "url": "https://shanghai.chinatax.gov.cn/zcfw/zcfgk/grsds/201312/t405472.html",
+      "publishedOn": "2013-12-06",
+      "checkedOn": "2026-11-17"
+    },
+    "special-deductions": {
+      "authority": "国务院",
+      "title": "国务院关于印发个人所得税专项附加扣除暂行办法的通知",
+      "docNumber": "国发〔2018〕41号",
+      "url": "https://www.gov.cn/zhengce/content/2018-12/22/content_5351181.htm",
+      "publishedOn": "2018-12-22",
+      "checkedOn": "2026-11-17"
+    },
+    "special-deductions-2023": {
+      "authority": "国务院",
+      "title": "国务院关于提高个人所得税有关专项附加扣除标准的通知",
+      "docNumber": "国发〔2023〕13号",
+      "url": "https://www.mof.gov.cn/zhengwuxinxi/caizhengxinwen/202308/t20230831_3905100.htm",
+      "publishedOn": "2023-08-31",
+      "checkedOn": "2026-11-17"
+    }
+  },
+  "equityIncentivePolicy": {
+    "effectiveFrom": "2024-01-01",
+    "effectiveTo": "2027-12-31",
+    "source": "equity-incentive"
+  },
+  "bonusPolicy": {
+    "effectiveFrom": "2024-01-01",
+    "effectiveTo": "2027-12-31",
+    "source": "annual-bonus",
+    "monthlyTable": [
+      {"upTo": "3000", "rate": "0.03", "quickDeduction": "0"},
+      {"upTo": "12000", "rate": "0.1", "quickDeduction": "210"},
+      {"upTo": "25000", "rate": "0.2", "quickDeduction": "1410"},
+      {"upTo": "35000", "rate": "0.25", "quickDeduction": "2660"},
+      {"upTo": "55000", "rate": "0.3", "quickDeduction": "4410"},
+      {"upTo": "80000", "rate": "0.35", "quickDeduction": "7160"},
+      {"rate": "0.45", "quickDeduction": "15160"}
+    ]
+  },
+  "taxRules": {
+    "annualTable": [
+      {"upTo": "36000", "rate": "0.03", "quickDeduction": "0"},
+      {"upTo": "144000", "rate": "0.1", "quickDeduction": "2520"},
+      {"upTo": "300000", "rate": "0.2", "quickDeduction": "16920"},
+      {"upTo": "420000", "rate": "0.25", "quickDeduction": "31920"},
+      {"upTo": "660000", "rate": "0.3", "quickDeduction": "52920"},
+      {"upTo": "960000", "rate": "0.35", "quickDeduction": "85920"},
+      {"rate": "0.45", "quickDeduction": "181920"}
+    ],
+    "standardDeductionPerMonth": "5000",
+    "housingFundExemptRateCap": "0.12",
+    "annuityExemptRateCap": "0.04"
+  },
+  "taxRulesSource": "withholding",
+  "specialDeductions": {
+    "childEducationPerChild": "2000",
+    "infantCarePerChild": "2000",
+    "elderlySupport": "3000",
+    "elderlySupportSharedCap": "1500",
+    "continuingEducationDegree": "400",
+    "continuingEducationCertificate": "3600",
+    "housingLoanInterest": "1000"
+  },
+  "specialDeductionsSource": "special-deductions"
+}

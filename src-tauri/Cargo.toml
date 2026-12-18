@@ -1,0 +1,52 @@
+[package]
+name = "xintiao"
+version = "0.1.0"
+description = "薪跳桌面端"
+authors = []
+edition = "2024"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[lib]
+# The `_lib` suffix may seem redundant but it is necessary
+# to make the lib name unique and wouldn't conflict with the bin name.
+# This seems to be only an issue on Windows, see https://github.com/rust-lang/cargo/issues/8519
+name = "xintiao_tauri_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon", "image-png"] }
+tauri-plugin-opener = "2"
+tauri-plugin-dialog = "2"
+tauri-plugin-global-shortcut = "2.4"
+serde = { version = "1", features = ["derive"] }
+xintiao-core = { path = "../crates/xintiao-core" }
+serde_json = "1"
+serde_ignored = "0.1"
+jiff = "1"
+thiserror = "2"
+aes-gcm = { version = "0.11", features = ["getrandom"] }
+rust_decimal = { version = "1.43", default-features = false, features = ["std"] }
+keyring = "4"
+reqwest = { version = "0.13", features = ["blocking"] }
+uuid = "1"
+ring = "0.17"
+zeroize = "1"
+
+[target.'cfg(target_os = "windows")'.dependencies]
+tauri-plugin-single-instance = "2"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+block2 = "0.6"
+objc2 = "0.6"
+objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "bitflags", "NSEvent", "NSScreen"] }
+objc2-local-authentication = { version = "0.3", default-features = false, features = ["std", "block2", "LAContext"] }
+objc2-service-management = { version = "0.3", default-features = false, features = ["std", "objc2", "objc2-foundation", "SMAppService"] }
+objc2-foundation = { version = "0.3", default-features = false, features = ["std", "block2", "NSArray", "NSBundle", "NSCalendar", "NSDate", "NSError", "NSDistributedNotificationCenter", "NSNotification", "NSOperation", "NSString", "NSTimeZone"] }
+objc2-user-notifications = { version = "0.3", default-features = false, features = ["std", "bitflags", "block2", "UNNotificationContent", "UNNotificationRequest", "UNNotificationSettings", "UNNotificationSound", "UNNotificationTrigger", "UNUserNotificationCenter"] }
+
+[target.'cfg(target_os = "macos")'.dev-dependencies]
+objc2-foundation = { version = "0.3", default-features = false, features = ["NSDate", "NSDictionary", "NSRunLoop"] }

@@ -1,0 +1,6 @@
+.lines { margin-top: 24rpx; }
+.line { padding: 20rpx 0; border-bottom: 1rpx solid var(--border); }
+.line:last-child { border-bottom: 0; }
+.line .detail { margin-top: 4rpx; flex-direction: column; align-items: stretch; gap: 4rpx; }
+.line .detail > text:last-child { text-align: left; }
+.footnote { text-align: center; padding: 8rpx 16rpx; }

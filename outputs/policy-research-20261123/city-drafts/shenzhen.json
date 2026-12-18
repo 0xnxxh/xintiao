@@ -1,0 +1,70 @@
+{
+  "draftFormatVersion": 1,
+  "id": "shenzhen",
+  "name": "深圳",
+  "status": "incomplete",
+  "sources": {
+    "pension-2025": {
+      "authority": "广东省人力资源和社会保障厅、广东省财政厅、国家税务总局广东省税务局",
+      "title": "关于公布2025年职工基本养老保险缴费基数上下限和基本养老金计发基数等有关问题的通知",
+      "docNumber": "粤人社发〔2025〕32号",
+      "url": "https://guangdong.chinatax.gov.cn/gdsw/ssfggds/2025-10/27/content_ba2a20bf040648e089f9edf9f557fa2b.shtml",
+      "publishedOn": "2025-10-27",
+      "checkedOn": "2026-11-17"
+    },
+    "pension-2026": {
+      "authority": "广东省人力资源和社会保障厅、广东省财政厅、国家税务总局广东省税务局",
+      "title": "关于公布2026年职工基本养老保险缴费基数上下限有关问题的通知",
+      "docNumber": "粤人社发〔2026〕24号",
+      "url": "https://guangdong.chinatax.gov.cn/gdsw/ssfggds/2026-10/08/content_b40dcb7bf605411fbb12e0f81281dc6b.shtml",
+      "publishedOn": "2026-10-08",
+      "checkedOn": "2026-11-17"
+    },
+    "medical": {
+      "authority": "深圳市人民政府",
+      "title": "深圳市医疗保障办法",
+      "docNumber": "深圳市人民政府令第358号",
+      "url": "https://www.sz.gov.cn/gkmlpt/content/10/10826/mpost_10826875.html",
+      "publishedOn": "2023-09-09",
+      "checkedOn": "2026-11-17"
+    },
+    "medical-2026": {
+      "authority": "深圳市医疗保障局",
+      "title": "温馨提示",
+      "url": "https://hsa.sz.gov.cn/xwzx/tzgg/content/post_12567884.html",
+      "publishedOn": "2025-12-29",
+      "checkedOn": "2026-11-17",
+      "evidenceType": "governmentExplanation"
+    },
+    "housing": {
+      "authority": "深圳市人民政府",
+      "title": "深圳市住房公积金管理办法",
+      "docNumber": "深府规〔2026〕2号",
+      "url": "https://www.sz.gov.cn/zfgb/2026/gb1406/content/post_12690700.html",
+      "publishedOn": "2026-03-16",
+      "checkedOn": "2026-11-17"
+    },
+    "minimum-wage": {
+      "authority": "深圳市人力资源和社会保障局",
+      "title": "关于调整我市最低工资标准的通知",
+      "url": "http://hrss.sz.gov.cn/gkmlpt/content/12/12954/mpost_12954870.html",
+      "publishedOn": "2026-08-26",
+      "checkedOn": "2026-11-17"
+    }
+  },
+  "facts": [
+    {"item": "pensionBase", "effectiveFrom": "2026-01-01", "effectiveTo": "2026-06-30", "values": {"baseMin": "5510", "baseMax": "27549"}, "sources": ["pension-2025", "pension-2026"]},
+    {"item": "pensionBase", "effectiveFrom": "2026-07-01", "values": {"baseMin": "5521", "baseMax": "27603"}, "sources": ["pension-2026"], "note": "调整产生的补差可在本社保年度内缴纳。"},
+    {"item": "medicalTier1", "effectiveFrom": "2026-01-01", "effectiveTo": "2026-12-31", "values": {"employeeRate": "0.02", "employerRate": "0.06"}, "sources": ["medical", "medical-2026"], "note": "2026 年恢复单位 6%；医保基数金额见政府提示，正式入库还需核实。"},
+    {"item": "medicalTier2", "effectiveFrom": "2023-10-01", "values": {"employeeRate": "0.005", "employerRate": "0.015"}, "sources": ["medical"], "note": "分档适用条件须核实。"},
+    {"item": "maternity", "effectiveFrom": "2023-10-01", "values": {"employeeRate": "0", "employerRate": "0.005"}, "sources": ["medical"], "note": "单位按职工医保基数缴纳。"},
+    {"item": "medicalBase", "effectiveFrom": "2026-01-01", "effectiveTo": "2026-12-31", "values": {"baseMin": "6727", "baseMax": "33633"}, "sources": ["medical-2026"], "note": "金额来自医保局提示，不是正式基数文件；分档适用条件和计算来源待核实。"},
+    {"item": "minimumWage", "effectiveFrom": "2026-09-01", "values": {"amount": "2700"}, "sources": ["minimum-wage"]}
+  ],
+  "missing": [
+    "养老单位比例及户籍差异；失业与工伤基数、2026 年费率和正式文件。",
+    "公积金 2025、2026 年度上下限及新入职、调入职工的适用条件。",
+    "2026 年 4 月起个人公积金比例可高于单位；现有设置界面与数据格式尚不能完整表达该规则。",
+    "医保基数金额的正式依据及分档适用条件。"
+  ]
+}

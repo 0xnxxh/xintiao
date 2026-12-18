@@ -1,0 +1,19 @@
+[package]
+name = "xintiao-wasm"
+version = "0.1.0"
+edition = "2024"
+description = "薪跳小程序引擎：把计算核心和政策数据编译成 WebAssembly，以 JSON 请求和应答对外"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+xintiao-core = { path = "../xintiao-core" }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["arbitrary_precision"] }
+jiff = "1"
+
+# wasm32-unknown-unknown 没有系统随机源，由宿主（小程序 JS）提供，见 src/lib.rs
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+uuid = { version = "1", features = ["rng-getrandom"] }
+getrandom = "0.4"

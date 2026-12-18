@@ -1,0 +1,10 @@
+.confirm { padding: 20rpx 0; }
+.confirm-text { flex: 1; font-size: 26rpx; }
+.record { padding: 20rpx 0; border-bottom: 1rpx solid var(--border); }
+.record-actions { display: flex; justify-content: flex-end; gap: 36rpx; margin-top: 12rpx; }
+.record-button { margin-top: 20rpx; }
+.record-method { flex: 1; }
+.record-method .segment { font-size: 23rpx; }
+.record-error { margin: 16rpx 0; }
+.verdict { font-size: 34rpx; font-weight: 600; color: var(--income); text-align: center; margin: 40rpx 0 28rpx; }
+.footnote { text-align: center; padding: 32rpx 16rpx 0; }

@@ -1,0 +1,50 @@
+<view class="page">
+  <view wx:if="{{ready && blurred}}" class="notice">金额已隐藏。请先在「今日」页恢复显示金额，再查看专项附加扣除。</view>
+  <block wx:elif="{{ready}}">
+    <view class="card">
+      <view class="card-title">已填写的扣除</view>
+      <view wx:if="{{!entries.length}}" class="secondary">还没有填写。</view>
+      <view wx:for="{{entries}}" wx:key="*this" class="field">
+        <text class="entry">{{item}}</text>
+        <text class="danger remove" hover-class="pressed" data-index="{{index}}" bindtap="onRemove">删除</text>
+      </view>
+    </view>
+
+    <view wx:if="{{adding}}" class="card">
+      <view class="card-title">添加一项</view>
+      <picker mode="selector" range="{{choices}}" value="{{choiceIndex}}" bindchange="onChoice">
+        <view class="field"><text class="field-label">类型</text><text class="field-value">{{choices[choiceIndex]}}</text></view>
+      </picker>
+      <picker mode="selector" range="{{months}}" value="{{fromIndex}}" data-field="fromIndex" bindchange="onPick">
+        <view class="field"><text class="field-label">{{choice === 'continuingEducationCertificate' ? '取得证书月份' : '开始月份'}}</text><text class="field-value">{{months[fromIndex]}}</text></view>
+      </picker>
+      <picker wx:if="{{choice !== 'continuingEducationCertificate'}}" mode="selector" range="{{months}}" value="{{toIndex}}" data-field="toIndex" bindchange="onPick">
+        <view class="field"><text class="field-label">结束月份</text><text class="field-value">{{months[toIndex]}}</text></view>
+      </picker>
+      <picker wx:if="{{choice === 'childEducation' || choice === 'infantCare'}}" mode="selector" range="{{children}}" value="{{childrenIndex}}" data-field="childrenIndex" bindchange="onPick">
+        <view class="field"><text class="field-label">子女人数</text><text class="field-value">{{children[childrenIndex]}}</text></view>
+      </picker>
+      <view wx:if="{{choice === 'childEducation' || choice === 'infantCare' || choice === 'housingLoanInterest'}}" class="field">
+        <text class="field-label">承担比例</text>
+        <view class="segmented share">
+          <view wx:for="{{shares}}" wx:key="key" class="segment {{item.key === share ? 'selected' : ''}}" data-key="{{item.key}}" bindtap="onShare">{{item.label}}</view>
+        </view>
+      </view>
+      <view wx:if="{{choice === 'elderlySupportShared'}}" class="field">
+        <text class="field-label">本人每月分摊额</text>
+        <input class="field-input number" type="digit" value="{{amountText}}" placeholder="例如 1500" bindinput="onAmount" />
+        <text class="secondary">元</text>
+      </view>
+    </view>
+
+    <view wx:if="{{problem}}" class="problem">{{problem}}</view>
+    <block wx:if="{{adding}}">
+      <view class="primary {{busy ? 'disabled' : ''}}" hover-class="pressed" bindtap="onAdd">{{busy ? '正在计算…' : '添加'}}</view>
+      <view class="plain cancel" hover-class="pressed" bindtap="onCancel">取消</view>
+    </block>
+    <view wx:else class="primary" hover-class="pressed" bindtap="onBegin">添加一项扣除</view>
+
+    <view class="secondary small footnote">住房贷款利息和住房租金同一个月只能选一个；职业资格在取得当月一次扣除。扣除资格和金额由你自行核对，大病医疗不参与月度预扣。</view>
+  </block>
+  <view wx:elif="{{problem}}" class="problem">{{problem}}</view>
+</view>

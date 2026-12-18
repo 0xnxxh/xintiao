@@ -1,0 +1,17 @@
+[workspace]
+resolver = "3"
+members = ["crates/xintiao-core", "crates/xintiao-wasm", "src-tauri"]
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = 3
+panic = "abort"
+strip = true
+# 金额运算溢出时直接报错退出，不静默回绕
+overflow-checks = true
+
+# 小程序引擎：代码包有体积上限，按体积优化
+[profile.wasm-release]
+inherits = "release"
+opt-level = "z"

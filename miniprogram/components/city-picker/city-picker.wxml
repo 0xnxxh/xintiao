@@ -1,0 +1,13 @@
+<view class="field">
+  <text class="field-label">工作城市</text>
+  <input class="field-input" value="{{query}}" placeholder="{{selected || '搜索省份或城市'}}" placeholder-class="{{selected ? 'chosen' : 'hint'}}" confirm-type="search" bindinput="onInput" />
+</view>
+<view wx:if="{{problem}}" class="warning small">{{problem}}</view>
+<view wx:if="{{rows.length}}" class="results">
+  <view wx:for="{{rows}}" wx:key="id" class="result" hover-class="pressed" data-index="{{index}}" bindtap="onChoose">
+    <text>{{item.province}}{{item.province && item.province !== item.name ? ' · ' : ''}}{{item.province === item.name ? '' : item.name}}</text>
+    <text class="secondary small">{{item.note}}</text>
+  </view>
+  <view wx:if="{{more}}" class="secondary small more">还有 {{more}} 个结果，请继续输入</view>
+</view>
+<view wx:elif="{{query}}" class="secondary small more">没有找到。可以输入「省份，地区」使用省内参考，例如「江苏，昆山」。</view>

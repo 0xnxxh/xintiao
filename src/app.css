@@ -1,0 +1,172 @@
+:root {
+  color-scheme: light dark;
+  --theme-color: #303236;
+  --theme-brand-light: #303236;
+  --brand: var(--theme-brand-light);
+  --income: #a04b2f;
+  --pulse: color-mix(in srgb, var(--theme-color) 55%, #e87552);
+  --primary-text: #fff;
+  --page-bg: color-mix(in srgb, var(--theme-color) 6%, #fff);
+  --card-bg: #ffffff;
+  --accent-bg: color-mix(in srgb, var(--theme-color) 12%, #fff);
+  --border: color-mix(in srgb, var(--theme-color) 14%, #fff);
+  --text: #25272a;
+  --text-secondary: #62656a;
+  --warning: #b42328;
+  --chart-net: #6287d5;
+  --chart-employee: #c7845e;
+  --chart-tax: #9b79bb;
+  --chart-employer: #7592a6;
+  --chart-other: #b1a171;
+  --brand-soft: color-mix(in srgb, var(--brand) 8%, transparent);
+  --brand-track: color-mix(in srgb, var(--brand) 13%, transparent);
+  --radius: 14px;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei UI", "Segoe UI", sans-serif;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+:root[data-color-mode="light"] { color-scheme: light; }
+
+:root[data-color-mode="dark"] {
+    color-scheme: dark;
+    --brand: color-mix(in srgb, var(--theme-color) 44%, #fff);
+    --income: #f0b495;
+    --pulse: color-mix(in srgb, var(--theme-color) 40%, #ffc7a6);
+    --primary-text: #182b26;
+    --page-bg: color-mix(in srgb, var(--theme-color) 12%, #171819);
+    --card-bg: #242526;
+    --accent-bg: color-mix(in srgb, var(--theme-color) 24%, #292a2b);
+    --border: color-mix(in srgb, var(--theme-color) 24%, #414244);
+    --text: #f2f2f2;
+    --text-secondary: #c1c2c3;
+    --warning: #f87171;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-color-mode="light"]):not([data-color-mode="dark"]) {
+    color-scheme: dark;
+    --brand: color-mix(in srgb, var(--theme-color) 44%, #fff);
+    --income: #f0b495;
+    --pulse: color-mix(in srgb, var(--theme-color) 40%, #ffc7a6);
+    --primary-text: #182b26;
+    --page-bg: color-mix(in srgb, var(--theme-color) 12%, #171819);
+    --card-bg: #242526;
+    --accent-bg: color-mix(in srgb, var(--theme-color) 24%, #292a2b);
+    --border: color-mix(in srgb, var(--theme-color) 24%, #414244);
+    --text: #f2f2f2;
+    --text-secondary: #c1c2c3;
+    --warning: #f87171;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--page-bg);
+  color: var(--text);
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: default;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+.secondary {
+  color: var(--text-secondary);
+}
+
+.caption {
+  font-size: 11.5px;
+}
+
+.warning {
+  color: var(--warning);
+}
+
+.digits {
+  font-variant-numeric: tabular-nums;
+}
+
+button {
+  font: inherit;
+  color: var(--text);
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 6px 12px;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+button:hover:not(:disabled) {
+  border-color: var(--brand);
+  background-color: var(--brand-soft);
+}
+
+button:disabled {
+  opacity: 0.5;
+}
+
+button.primary {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: var(--primary-text);
+  font-weight: 600;
+}
+
+button.primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--brand) 85%, var(--text));
+}
+
+button.plain {
+  background: none;
+  border: none;
+  padding: 2px;
+  color: var(--text-secondary);
+}
+
+button.plain:hover:not(:disabled) {
+  color: var(--brand);
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 1px;
+}
+
+input,
+select {
+  font: inherit;
+  color: var(--text);
+  background: var(--page-bg);
+  border: 1px solid color-mix(in srgb, var(--border) 65%, transparent);
+  border-radius: 7px;
+  padding: 5px 8px;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 34px;
+}
+
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+}

@@ -1,0 +1,40 @@
+{
+  "light": {
+    "navBg": "#f2f2f3",
+    "navText": "black",
+    "pageBg": "#f2f2f3",
+    "tabColor": "#62656a",
+    "tabSelected": "#25272a",
+    "tabBg": "#ffffff",
+    "tabBorder": "white",
+    "todayIcon": "assets/tabbar/today-light.png",
+    "todaySelectedIcon": "assets/tabbar/today-light-selected.png",
+    "detailIcon": "assets/tabbar/detail-light.png",
+    "detailSelectedIcon": "assets/tabbar/detail-light-selected.png",
+    "calendarIcon": "assets/tabbar/calendar-light.png",
+    "calendarSelectedIcon": "assets/tabbar/calendar-light-selected.png",
+    "bonusIcon": "assets/tabbar/bonus-light.png",
+    "bonusSelectedIcon": "assets/tabbar/bonus-light-selected.png",
+    "settingsIcon": "assets/tabbar/settings-light.png",
+    "settingsSelectedIcon": "assets/tabbar/settings-light-selected.png"
+  },
+  "dark": {
+    "navBg": "#1b1c1d",
+    "navText": "white",
+    "pageBg": "#1b1c1d",
+    "tabColor": "#c1c2c3",
+    "tabSelected": "#f2f2f2",
+    "tabBg": "#242526",
+    "tabBorder": "black",
+    "todayIcon": "assets/tabbar/today-dark.png",
+    "todaySelectedIcon": "assets/tabbar/today-dark-selected.png",
+    "detailIcon": "assets/tabbar/detail-dark.png",
+    "detailSelectedIcon": "assets/tabbar/detail-dark-selected.png",
+    "calendarIcon": "assets/tabbar/calendar-dark.png",
+    "calendarSelectedIcon": "assets/tabbar/calendar-dark-selected.png",
+    "bonusIcon": "assets/tabbar/bonus-dark.png",
+    "bonusSelectedIcon": "assets/tabbar/bonus-dark-selected.png",
+    "settingsIcon": "assets/tabbar/settings-dark.png",
+    "settingsSelectedIcon": "assets/tabbar/settings-dark-selected.png"
+  }
+}

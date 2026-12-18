@@ -1,0 +1,31 @@
+{
+  "formatVersion": 1,
+  "national": {
+    "path": "national.json",
+    "revision": 3,
+    "updatedOn": "2026-11-19"
+  },
+  "cityData": {
+    "path": "cities.json",
+    "revision": 3,
+    "updatedOn": "2026-11-24"
+  },
+  "holidays": [
+    {
+      "year": 2026,
+      "file": {
+        "path": "holidays/2026.json",
+        "revision": 1,
+        "updatedOn": "2026-11-17"
+      }
+    },
+    {
+      "year": 2027,
+      "file": {
+        "path": "holidays/2027.json",
+        "revision": 1,
+        "updatedOn": "2026-11-17"
+      }
+    }
+  ]
+}

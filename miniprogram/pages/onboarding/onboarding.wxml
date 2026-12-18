@@ -1,0 +1,23 @@
+<view class="page">
+  <view class="intro">
+    <view class="title">先填写你的薪资</view>
+    <view class="secondary">选择城市并填写税前月薪，其余信息可稍后调整。</view>
+  </view>
+
+  <view class="card">
+    <city-picker id="city" selected="{{cityLabel}}" bind:change="onCity" />
+    <view class="field">
+      <text class="field-label">税前月薪</text>
+      <input class="field-input number" type="digit" value="{{salaryText}}" placeholder="例如 20000" bindinput="onSalary" />
+      <text class="secondary">元</text>
+    </view>
+  </view>
+
+  <view class="notice">默认工作时间 09:30–18:30，12:00–13:00 午休不计薪，周末双休。缴费基数和比例按所选城市的参考值估算，都可以在设置中修改。</view>
+
+  <view wx:if="{{problem}}" class="problem">{{problem}}</view>
+  <view class="primary {{blocker || saving ? 'disabled' : ''}}" hover-class="{{blocker || saving ? '' : 'pressed'}}" bindtap="onFinish">{{saving ? '正在计算…' : '开始'}}</view>
+  <view wx:if="{{blocker}}" class="secondary small blocker">{{blocker}}</view>
+
+  <view class="secondary small footnote">薪资数据只保存在这台手机上，不会上传。估算结果以实际工资条、个人所得税 App 和当地现行政策为准。</view>
+</view>

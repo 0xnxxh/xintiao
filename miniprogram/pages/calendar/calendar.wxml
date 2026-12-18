@@ -1,0 +1,102 @@
+<view class="page">
+  <view wx:if="{{ready && blurred}}" class="notice">金额已隐藏。请先在「今日」页恢复显示，再查看或修改日历记录。</view>
+  <block wx:elif="{{ready}}">
+    <view class="card">
+      <view class="month-nav">
+        <view class="nav-button" data-delta="-1" bindtap="onMonthChange">‹</view>
+        <text class="month-title">{{year}} 年 {{month}} 月</text>
+        <view class="nav-button" data-delta="1" bindtap="onMonthChange">›</view>
+      </view>
+      <view class="calendar">
+        <view wx:for="{{weekdays}}" wx:key="*this" class="weekday secondary">{{item}}</view>
+        <view wx:for="{{cells}}" wx:key="key" class="day {{item.selected ? 'selected-day' : ''}} {{item.rest ? 'rest-day' : ''}}" data-date="{{item.date}}" bindtap="onDay">
+          <text>{{item.label}}</text>
+          <text wx:if="{{item.label}}" class="day-mark">{{item.leave ? '假' : ''}}{{item.overtime ? '加' : ''}}{{item.trip ? '出' : ''}}{{item.overridden ? '调' : ''}}</text>
+        </view>
+      </view>
+      <view class="secondary small calendar-help">点一次选开始日期，再点结束日期；假、加、出、调分别表示请假、加班、出差和手动调整。</view>
+      <picker mode="date" value="{{start}}" data-field="start" bindchange="onDate">
+        <view class="field"><text>开始日期</text><text class="field-value number">{{start}}</text></view>
+      </picker>
+      <picker mode="date" value="{{end}}" data-field="end" bindchange="onDate">
+        <view class="field"><text>结束日期</text><text class="field-value number">{{end}}</text></view>
+      </picker>
+      <view class="secondary small">操作作用于所选范围，包含首尾日期，最多 366 天。</view>
+    </view>
+
+    <view class="card">
+      <view class="card-title">所选范围内的记录</view>
+      <view wx:if="{{!records.length}}" class="secondary small">暂无请假或加班记录。</view>
+      <view wx:for="{{records}}" wx:key="id" class="record">
+        <view>{{item.text}}</view>
+        <view class="record-actions">
+          <text class="record-button" data-type="{{item.type}}" data-id="{{item.id}}" bindtap="onEdit">编辑</text>
+          <text class="record-button danger" data-type="{{item.type}}" data-id="{{item.id}}" bindtap="onRemove">删除</text>
+        </view>
+      </view>
+    </view>
+
+    <view id="record-form" class="card">
+      <view wx:if="{{editingType}}" class="notice">正在编辑 {{start}} 的{{editingType === 'leave' ? '请假' : '加班'}}记录；日期和类型保持不变。</view>
+      <view class="segmented">
+        <view class="segment {{mode === 'leave' ? 'selected' : ''}}" data-mode="leave" bindtap="onMode">请假</view>
+        <view class="segment {{mode === 'overtime' ? 'selected' : ''}}" data-mode="overtime" bindtap="onMode">加班</view>
+      </view>
+      <block wx:if="{{mode === 'leave'}}">
+        <picker wx:if="{{!editingType}}" mode="selector" range="{{leaveKinds}}" value="{{leaveIndex}}" bindchange="onLeaveKind">
+          <view class="field"><text>请假类型</text><text class="field-value">{{leaveKinds[leaveIndex]}}</text></view>
+        </picker>
+        <picker mode="selector" data-field="leaveDuration" range="{{durations}}" value="{{durationIndex}}" bindchange="onDuration">
+          <view class="field"><text>每天时长</text><text class="field-value">{{durations[durationIndex]}}</text></view>
+        </picker>
+        <view wx:if="{{durationIndex === 2}}" class="field"><text>每天请假时长</text><input class="field-input number" type="digit" value="{{leaveHours}}" data-field="leaveHours" bindinput="onInput" /><text class="secondary">小时</text></view>
+        <view class="field"><text>工资支付比例</text><input class="field-input number" type="digit" value="{{paymentPercent}}" data-field="paymentPercent" bindinput="onInput" /><text class="secondary">%</text></view>
+        <view wx:if="{{!editingType}}" class="field"><text>包含休息日</text><switch checked="{{includeRestDays}}" data-field="includeRestDays" bindchange="onSwitch" /></view>
+        <block wx:if="{{editingSick || (!editingType && leaveKind === 'sick')}}">
+          <view class="secondary small sick-note">病假政策因地区和单位而异。先预览并核对；参考下限按最低工资的 80% 估算，只减少扣款，不补足月薪。</view>
+          <view class="plain form-action {{busy ? 'disabled' : ''}}" bindtap="onPreviewSick">预览病假</view>
+          <view wx:if="{{sickMissing}}" class="warning small form-action">{{sickMissing}}</view>
+          <view wx:for="{{sickDays}}" wx:key="date" class="sick-day small">
+            <view>{{item.date}} · {{item.text}}</view>
+            <view wx:if="{{item.belowFloor}}" class="warning">按比例估算低于参考下限，请核对。</view>
+            <view wx:if="{{item.floorAboveSalary}}" class="warning">参考下限高于月薪，不能通过减少扣款达到下限。</view>
+          </view>
+          <view class="field"><text>按参考下限减少扣款</text><switch checked="{{useSickMinimum}}" data-field="useSickMinimum" bindchange="onSwitch" /></view>
+          <view class="field"><text>已核对支付比例适用于本人</text><switch checked="{{sickConfirmed}}" data-field="sickConfirmed" bindchange="onSwitch" /></view>
+        </block>
+        <view wx:if="{{!editingType}}" class="secondary small">已有请假记录的日期不会覆盖；请调整范围或逐条编辑。</view>
+      </block>
+      <block wx:else>
+        <picker mode="selector" data-field="overtimeDuration" range="{{durations}}" value="{{overtimeDurationIndex}}" bindchange="onOvertimeDuration">
+          <view class="field"><text>每天加班时长</text><text class="field-value">{{durations[overtimeDurationIndex]}}</text></view>
+        </picker>
+        <view wx:if="{{overtimeDurationIndex === 2}}" class="field"><text>每天加班小时数</text><input class="field-input number" type="digit" value="{{overtimeHours}}" data-field="overtimeHours" bindinput="onInput" /><text class="secondary">小时</text></view>
+        <view wx:else class="secondary small">{{overtimeHint}}</view>
+        <picker wx:if="{{!editingType}}" mode="selector" range="{{overtimeKinds}}" value="{{overtimeKindIndex}}" bindchange="onOvertimeKind">
+          <view class="field"><text>加班类型</text><text class="field-value">{{overtimeKinds[overtimeKindIndex]}}</text></view>
+        </picker>
+        <view wx:if="{{!editingType && overtimeKindIndex === 2}}" class="field"><text>调休，不计加班费</text><switch checked="{{isCompensated}}" data-field="isCompensated" bindchange="onSwitch" /></view>
+        <view class="field"><text>下月发放</text><switch checked="{{paidNextMonth}}" data-field="paidNextMonth" bindchange="onSwitch" /></view>
+        <view wx:if="{{!editingType}}" class="secondary small">自动判断按每天的工作制和节假日计算；已有加班记录的日期会跳过。</view>
+      </block>
+      <view wx:if="{{!editingType}}" class="field"><text>缺节假日时按工作制估算</text><switch checked="{{acceptMissingHolidays}}" data-field="acceptMissingHolidays" bindchange="onSwitch" /></view>
+      <view wx:if="{{problem}}" class="problem form-message">{{problem}}</view>
+      <view wx:if="{{notice}}" class="notice form-message">{{notice}}</view>
+      <view wx:if="{{mode === 'leave'}}" class="primary form-action {{busy ? 'disabled' : ''}}" bindtap="onSaveLeave">{{busy ? '正在保存…' : editingType ? '保存修改' : '记录请假'}}</view>
+      <view wx:else class="primary form-action {{busy ? 'disabled' : ''}}" bindtap="onSaveOvertime">{{busy ? '正在保存…' : editingType ? '保存修改' : '记录加班'}}</view>
+      <view wx:if="{{editingType}}" class="plain form-action" bindtap="onCancelEdit">取消编辑</view>
+    </view>
+
+    <view class="card">
+      <view class="card-title">调整所选范围</view>
+      <view class="action-grid">
+        <view class="plain action" data-action="work" bindtap="onCalendarAction">设为工作日</view>
+        <view class="plain action" data-action="rest" bindtap="onCalendarAction">设为休息日</view>
+        <view class="plain action" data-action="reset" bindtap="onCalendarAction">恢复默认</view>
+        <view class="plain action" data-action="trip" bindtap="onCalendarAction">标记出差</view>
+        <view class="plain action" data-action="untrip" bindtap="onCalendarAction">取消出差</view>
+      </view>
+    </view>
+  </block>
+  <view wx:elif="{{problem}}" class="problem">{{problem}}</view>
+</view>

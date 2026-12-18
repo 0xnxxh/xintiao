@@ -1,0 +1,78 @@
+{
+  "draftFormatVersion": 1,
+  "id": "hangzhou",
+  "name": "杭州（市区）",
+  "status": "incomplete",
+  "sources": {
+    "minimum-wage": {
+      "authority": "杭州市人民政府",
+      "title": "关于调整市区最低工资标准的通知",
+      "docNumber": "杭政函〔2026〕16号",
+      "url": "https://zfgb.hangzhou.gov.cn/10/102220263/t113220263024/530202.shtml",
+      "publishedOn": "2026-02-14",
+      "checkedOn": "2026-11-17"
+    },
+    "housing-2025": {
+      "authority": "杭州住房公积金管理中心",
+      "title": "关于开展2025年度住房公积金调整工作的通知",
+      "docNumber": "杭公积金〔2025〕21号",
+      "url": "https://gjj.hangzhou.gov.cn/col/col1229468386/art/2025/art_19b51666b8ea4f7c9543a4d8bc2839db.html",
+      "publishedOn": "2025-07-15",
+      "checkedOn": "2026-11-17"
+    },
+    "housing-2026": {
+      "authority": "杭州住房公积金管理中心",
+      "title": "关于开展2026年度住房公积金调整工作的通知",
+      "docNumber": "杭公积金〔2026〕21号",
+      "url": "https://gjj.hangzhou.gov.cn/col/col1229468386/art/2026/art_09cee14331fb44f2967fca0b8ac2ce27.html",
+      "publishedOn": "2026-07-24",
+      "checkedOn": "2026-11-17"
+    },
+    "social-2026": {
+      "authority": "浙江省人力资源和社会保障厅等",
+      "title": "关于公布2026年社会保险有关基数的通知",
+      "docNumber": "浙人社发〔2026〕52号",
+      "url": "https://rlsbt.zj.gov.cn/col/col1229506773/art/2026/art_2b4555c11a034b9e874038cbff2f84fb.html",
+      "publishedOn": "2026-10-08",
+      "checkedOn": "2026-11-17"
+    },
+    "social-2026-explanation": {
+      "authority": "浙江省人力资源和社会保障厅",
+      "title": "关于公布2026年社会保险有关基数的通知政策解读",
+      "url": "https://rlsbt.zj.gov.cn/col/col1229101513/art/2026/art_e8b496ab59834390884b8d375cff1651.html",
+      "publishedOn": "2026-10-08",
+      "checkedOn": "2026-11-17",
+      "evidenceType": "governmentExplanation"
+    },
+    "medical": {
+      "authority": "杭州市人民政府",
+      "title": "杭州市基本医疗保障办法",
+      "docNumber": "杭政函〔2025〕88号",
+      "url": "https://zfgb.hangzhou.gov.cn/10/110220253/t114220253104/529703.shtml",
+      "publishedOn": "2025-10-15",
+      "checkedOn": "2026-11-17"
+    },
+    "injury": {
+      "authority": "浙江省人力资源和社会保障厅、浙江省财政厅、国家税务总局浙江省税务局",
+      "title": "浙江省工伤保险费率管理办法",
+      "docNumber": "浙人社发〔2023〕58号",
+      "url": "https://rlsbt.zj.gov.cn/art/2023/12/18/art_1229506773_2501472.html",
+      "publishedOn": "2023-12-18",
+      "checkedOn": "2026-11-17"
+    }
+  },
+  "facts": [
+    {"item": "minimumWage", "effectiveFrom": "2026-01-01", "values": {"amount": "2660"}, "sources": ["minimum-wage"], "note": "仅杭州市区；县（市）另定。"},
+    {"item": "housingFund", "effectiveFrom": "2025-07-01", "effectiveTo": "2026-06-30", "values": {"baseMax": "40694", "employerRateMin": "0.05", "employerRateMax": "0.12"}, "sources": ["housing-2025"], "note": "2026 年初最低工资上调后下限的人员范围待核对，不能把 2490 元套用于全部职工。"},
+    {"item": "housingFund", "effectiveFrom": "2026-07-01", "effectiveTo": "2027-06-30", "values": {"baseMin": "2660", "baseMax": "42151", "employerRateMin": "0.05", "employerRateMax": "0.12"}, "sources": ["housing-2026"], "note": "市区年度调整口径；2026 年新录用职工的基数不作年度调整。"},
+    {"item": "socialBase", "period": "2026年度", "values": {"baseMin": "5122", "baseMax": "25611"}, "sources": ["social-2026", "social-2026-explanation"], "note": "金额来自省人社厅解读；下限规则自 2026-01-01 起执行，上限具体起算日及各险种适用情况待核实。"},
+    {"item": "medical", "effectiveFrom": "2026-01-01", "values": {"employeeRate": "0.02", "employerRate": "0.095", "includedMaternityRate": "0.006"}, "sources": ["medical"], "note": "单位 9.5% 已含生育 0.6%，不能再加收。"},
+    {"item": "injuryBenchmark", "effectiveFrom": "2024-01-01", "values": {"industry1Rate": "0.002", "industry2Rate": "0.004", "industry3Rate": "0.007", "industry4Rate": "0.009", "industry5Rate": "0.011", "industry6Rate": "0.013", "industry7Rate": "0.016", "industry8Rate": "0.019"}, "sources": ["injury"], "note": "统筹前地方基准费率更高的继续执行原费率；实际费率可浮动，杭州地区适用情况待核实。"}
+  ],
+  "missing": [
+    "2026 年初公积金最低基数调整的人员范围及年度调整例外。",
+    "各险种基数的适用范围、养老和失业费率的正式依据。",
+    "杭州工伤实际费率、阶段性调整及工伤基数。",
+    "公积金免税上限及现有格式能否表达新录用职工等例外。"
+  ]
+}

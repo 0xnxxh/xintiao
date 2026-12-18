@@ -1,0 +1,45 @@
+//! 薪跳计算引擎与政策数据。不依赖任何界面或平台代码。
+
+pub mod allowance;
+pub mod annual_net_trend;
+pub mod bonus;
+pub mod city_policy;
+pub mod civil_date;
+pub mod contributions;
+pub mod cumulative_withholding;
+pub mod custom_city;
+pub mod dashboard;
+pub mod earnings_clock;
+mod city_data;
+pub mod equity_grant;
+pub mod error;
+pub mod espp;
+pub mod instant;
+pub mod leave;
+pub mod market_quote;
+pub mod money;
+pub mod national_policy;
+pub mod overtime;
+pub mod payday;
+pub mod payroll_adjustment;
+pub mod payroll_flow;
+pub mod payslip_text;
+pub mod policy_store;
+pub mod policy_validator;
+pub mod rate;
+pub mod special_deductions;
+mod pair_map;
+pub mod tax_table;
+mod text;
+pub mod time_clock;
+pub mod unlock_policy;
+pub mod user_profile;
+pub mod what_if;
+pub mod work_calendar;
+pub mod year_projection;
+
+pub use civil_date::CivilDate;
+pub use error::{ProjectionError, Result};
+pub use instant::Instant;
+pub use money::Money;
+pub use rate::Rate;

@@ -1,0 +1,71 @@
+<view class="page">
+  <view wx:if="{{problem && !ready}}" class="problem">{{problem}}</view>
+  <view wx:elif="{{blurred}}" class="notice">金额已隐藏。请先在「今日」页恢复显示金额，再管理奖金或试算。</view>
+
+  <block wx:elif="{{ready}}">
+    <view class="card">
+      <view class="card-title">{{year}} 年奖金记录</view>
+      <view class="secondary small">奖金按发放月计入工资估算，不改变缴费基数。请勿重复填写。</view>
+      <view wx:if="{{!records.length}}" class="secondary record">暂无奖金记录。</view>
+      <view wx:for="{{records}}" wx:key="id" class="record">
+        <view>{{item.text}}</view>
+        <view class="record-actions"><text data-id="{{item.id}}" bindtap="onBeginRecord">编辑</text><text class="danger" data-id="{{item.id}}" bindtap="onRemoveRecord">删除</text></view>
+      </view>
+      <view wx:if="{{!editing}}" class="plain record-button" bindtap="onBeginRecord">添加奖金</view>
+    </view>
+    <view wx:if="{{editing}}" class="card">
+      <view class="card-title">{{recordId ? '编辑奖金' : '添加奖金'}}</view>
+      <view class="field"><text class="field-label">名称</text><input class="field-input" value="{{recordName}}" placeholder="例如年终奖" data-field="recordName" bindinput="onRecordInput" /></view>
+      <view class="field"><text class="field-label">税前奖金</text><input class="field-input number" type="digit" value="{{recordAmount}}" placeholder="填写金额" data-field="recordAmount" bindinput="onRecordInput" /><text class="secondary">元</text></view>
+      <picker mode="selector" range="{{months}}" value="{{recordMonthIndex}}" bindchange="onRecordMonth"><view class="field"><text class="field-label">发放月份</text><text class="field-value">{{months[recordMonthIndex]}}</text></view></picker>
+      <view class="field"><text class="field-label">计税方式</text><view class="segmented record-method">
+        <view class="segment {{recordMethod === 'integrated' ? 'selected' : ''}}" data-method="integrated" bindtap="onRecordMethod">并入综合所得</view>
+        <view class="segment {{recordMethod === 'separate' ? 'selected' : ''}}" data-method="separate" bindtap="onRecordMethod">单独计税</view>
+      </view></view>
+      <view wx:if="{{recordMethod === 'separate'}}" class="field confirm">
+        <text class="confirm-text">我已确认符合全年一次性奖金单独计税的条件及本年使用情况</text>
+        <switch checked="{{recordEligible}}" bindchange="onRecordEligible" />
+      </view>
+      <view wx:if="{{problem}}" class="warning small record-error">{{problem}}</view>
+      <view class="primary {{recordBusy ? 'disabled' : ''}}" bindtap="onSaveRecord">{{recordBusy ? '正在计算…' : '保存奖金'}}</view>
+      <view class="plain record-button" bindtap="onCancelRecord">取消</view>
+    </view>
+    <view wx:if="{{recordNotice}}" class="notice">{{recordNotice}}</view>
+    <view wx:if="{{problem && !editing}}" class="problem">{{problem}}</view>
+    <view class="card">
+      <view class="card-title">奖金计税比较（只试算，不保存）</view>
+      <view class="field">
+        <text class="field-label">奖金金额</text>
+        <input class="field-input number" type="digit" value="{{amountText}}" placeholder="例如 50000" bindinput="onAmount" />
+        <text class="secondary">元</text>
+      </view>
+      <picker mode="selector" range="{{months}}" value="{{monthIndex}}" bindchange="onMonth">
+        <view class="field"><text class="field-label">发放月份</text><text class="field-value">{{months[monthIndex]}}</text></view>
+      </picker>
+      <view class="field confirm">
+        <text class="confirm-text">我已确认这笔奖金符合全年一次性奖金单独计税的条件，且本年尚未使用过</text>
+        <switch checked="{{eligible}}" bindchange="onEligible" />
+      </view>
+    </view>
+
+    <view class="primary {{busy ? 'disabled' : ''}}" hover-class="pressed" bindtap="onCompare">{{busy ? '正在计算…' : '比较两种计税方式'}}</view>
+
+    <block wx:if="{{result}}">
+      <view class="verdict">{{result.verdict}}</view>
+      <view class="card">
+        <view class="card-title">并入综合所得</view>
+        <view class="row"><text class="secondary">全年到手</text><text class="number">¥ {{result.integrated.net}}</text></view>
+        <view class="row"><text class="secondary">全年预扣个税</text><text class="number">¥ {{result.integrated.tax}}</text></view>
+      </view>
+      <view class="card">
+        <view class="card-title">单独计税</view>
+        <view class="row"><text class="secondary">全年到手</text><text class="number">¥ {{result.separate.net}}</text></view>
+        <view class="row"><text class="secondary">全年预扣个税</text><text class="number">¥ {{result.separate.tax}}</text></view>
+      </view>
+      <view wx:if="{{result.safeAmount}}" class="notice warning">奖金处于税后倒挂区间，较近的税后不低于前一档上限的金额为 ¥ {{result.safeAmount}}；这不代表单位可调整奖金。</view>
+      <view wx:if="{{result.leaveNote}}" class="notice">部分请假按工作制估算，可能影响个税结果。</view>
+    </block>
+
+    <view class="secondary small footnote">结果只反映本单位预计预扣，不含年度汇算。单独计税一年只能用一次，资格以税务规定为准。</view>
+  </block>
+</view>
